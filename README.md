@@ -28,10 +28,11 @@ Run the notebooks in order, from the `notebooks/` folder. Each notebook writes i
 | Notebook | Content | Runtime |
 |---|---|---|
 | `01_data_exploration` | Class balance, leakage checks, duplicates, distributions, correlations, categorical features | about 15 s |
-| `02_model_selection` | Grid search per model, preprocessing and imbalance-handling checks | about 30 min |
+| `02_model_selection` | Grid search per model, preprocessing and imbalance-handling checks; writes selected parameters to a JSON file in `results/` | about 30 min |
 | `03_benchmark` | 10-fold cross-validation, final test evaluation, calibration, duplicate sensitivity | about 75 min |
 | `04_statistical_tests` | Significance tests and the benchmark summary table | a few seconds |
 | `05_robustness` | Feature-group ablation, noise, missing values, leave-one-attack-out | about 100 min |
+| `06_threshold` | Detection versus false alarms; chooses a threshold on a validation split and applies it once to the test set | not measured yet |
 
 Runtimes were measured on a 2-core machine. `02` must run before `03` and `05`; `03` must run before `04` and `05`.
 
@@ -59,6 +60,6 @@ src/
   evaluation.py      metrics, calibration, bootstrap
   stats.py           significance tests and effect sizes
   plotting.py        figure style
-notebooks/           01 to 05
+notebooks/           01 to 06
 results/             tables (.csv) and figures (.png)
 ```
